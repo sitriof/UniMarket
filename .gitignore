@@ -1,0 +1,74 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Node.js and Next.js
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Java and Maven
+target/
+*.class
+*.war
+*.ear
+
+# Logs
+logs/
+*.log
+
+# Database backups
+*.dump
+*.backup
+
+# Local Docker configuration
+compose.override.yaml
+docker-compose.override.yml
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE files
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Testing
+playwright-report/
+test-results/
+
+# Local application data
+uploads/
+storage/
+
+# Miscellaneous
+.history/
+.cache/

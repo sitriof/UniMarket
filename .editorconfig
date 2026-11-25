@@ -1,0 +1,45 @@
+
+# UniMarket - EditorConfig
+# Coding style conventions
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# Frontend
+[*.{js,jsx,ts,tsx,mjs,cjs,css,scss,html,json}]
+indent_size = 2
+
+# Backend
+[*.java]
+indent_size = 4
+
+# Maven and XML
+[*.xml]
+indent_size = 4
+
+# Docker and YAML
+[*.{yml,yaml}]
+indent_size = 2
+
+# SQL
+[*.sql]
+indent_size = 4
+
+# Markdown documentation
+[*.md]
+trim_trailing_whitespace = false
+
+# Windows scripts
+[*.{bat,cmd}]
+end_of_line = crlf
+
+# Makefile
+[Makefile]
+indent_style = tab
