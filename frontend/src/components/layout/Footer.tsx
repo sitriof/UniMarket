@@ -71,9 +71,15 @@ export function Footer() {
               {siteConfig.description}
             </p>
 
-            <p className="mt-4 text-sm text-gray-300">
-              {siteConfig.location.city}, {siteConfig.location.country}.
-            </p>
+            <div className="mt-4 space-y-1 text-sm text-gray-300">
+              <p>{siteConfig.university.name}</p>
+
+              <p>Sede {siteConfig.campus.name}</p>
+
+              <p>
+                {siteConfig.location.city}, {siteConfig.location.country}.
+              </p>
+            </div>
           </div>
 
           {footerSections.map((section) => (

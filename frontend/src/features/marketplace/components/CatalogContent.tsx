@@ -1,6 +1,12 @@
 import Link from 'next/link';
 
-import { getCategories, getCategoryBySlug, getProducts } from '../services/marketplace.service';
+import {
+  getAcademicPrograms,
+  getAcademicSubjects,
+  getCategories,
+  getCategoryBySlug,
+  getProducts,
+} from '../services/marketplace.service';
 
 import { parseCatalogParams } from '../utils/catalog-params';
 
@@ -20,6 +26,10 @@ export async function CatalogContent({ searchParams }: CatalogContentProps) {
 
   const categories = getCategories();
 
+  const programs = getAcademicPrograms();
+
+  const subjects = getAcademicSubjects();
+
   const products = errors.length === 0 ? getProducts(filters) : [];
 
   const selectedCategory = filters.category ? getCategoryBySlug(filters.category) : undefined;
@@ -30,6 +40,10 @@ export async function CatalogContent({ searchParams }: CatalogContentProps) {
     filters.type ||
     filters.minPrice !== undefined ||
     filters.maxPrice !== undefined ||
+    filters.program ||
+    filters.subject ||
+    filters.resourceType ||
+    filters.condition ||
     filters.sortBy !== 'recent' ||
     errors.length > 0,
   );
@@ -39,6 +53,8 @@ export async function CatalogContent({ searchParams }: CatalogContentProps) {
       <CatalogFilters
         key={JSON.stringify({ filters, errors })}
         categories={categories}
+        programs={programs}
+        subjects={subjects}
         filters={filters}
         errors={errors}
       />

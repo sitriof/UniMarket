@@ -7,6 +7,7 @@ export const categories = [
     slug: 'apuntes-y-guias',
     description: 'Apuntes, guías de estudio, ejercicios resueltos y recursos académicos.',
     icon: 'notebook-pen',
+    attributeKeys: [],
   },
   {
     id: 'books',
@@ -14,6 +15,7 @@ export const categories = [
     slug: 'libros',
     description: 'Libros universitarios, textos académicos y material bibliográfico.',
     icon: 'book-open',
+    attributeKeys: ['author', 'publisher', 'edition', 'isbn'],
   },
   {
     id: 'technology',
@@ -21,6 +23,7 @@ export const categories = [
     slug: 'tecnologia',
     description: 'Computadores, accesorios y dispositivos tecnológicos.',
     icon: 'laptop',
+    attributeKeys: ['brand', 'model', 'technicalSpecifications', 'includedAccessories'],
   },
   {
     id: 'calculators',
@@ -28,6 +31,7 @@ export const categories = [
     slug: 'calculadoras',
     description: 'Calculadoras científicas, gráficas y financieras.',
     icon: 'calculator',
+    attributeKeys: ['brand', 'model', 'calculatorType', 'includedAccessories'],
   },
   {
     id: 'supplies',
@@ -35,6 +39,7 @@ export const categories = [
     slug: 'materiales',
     description: 'Instrumentos, útiles y materiales para actividades académicas.',
     icon: 'pencil-ruler',
+    attributeKeys: ['materialType', 'dimensions', 'includedComponents'],
   },
   {
     id: 'electronics',
@@ -42,6 +47,7 @@ export const categories = [
     slug: 'electronica',
     description: 'Componentes electrónicos, sensores y kits de desarrollo.',
     icon: 'cpu',
+    attributeKeys: ['manufacturer', 'reference', 'technicalSpecifications', 'includedComponents'],
   },
   {
     id: 'others',
@@ -49,5 +55,6 @@ export const categories = [
     slug: 'otros',
     description: 'Otros productos de interés para la comunidad universitaria.',
     icon: 'layout-grid',
+    attributeKeys: ['additionalDetails'],
   },
 ] as const satisfies readonly Category[];

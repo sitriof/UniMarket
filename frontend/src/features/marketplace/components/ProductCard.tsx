@@ -6,6 +6,7 @@ import { formatCurrency } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 
 import {
+  ACADEMIC_RESOURCE_LABELS,
   PRODUCT_CONDITION_LABELS,
   PRODUCT_STATUS_CONFIG,
   PRODUCT_TYPE_LABELS,
@@ -87,8 +88,12 @@ export function ProductCard({ product }: ProductCardProps) {
         <p className="text-xs text-muted">
           {product.type === 'physical'
             ? PRODUCT_CONDITION_LABELS[product.condition]
-            : `Archivo ${product.fileFormat}`}
+            : `${ACADEMIC_RESOURCE_LABELS[product.resourceType]} · ${product.fileFormat}`}
         </p>
+
+        {product.academic?.subject && (
+          <p className="line-clamp-2 text-xs font-medium text-muted">{product.academic.subject}</p>
+        )}
 
         {/* Delivery information */}
         <div className="mt-auto flex items-center gap-1.5 pt-3 text-xs text-muted">

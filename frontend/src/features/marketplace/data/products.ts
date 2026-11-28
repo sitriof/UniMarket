@@ -1,4 +1,8 @@
+import { siteConfig } from '@/config/site';
+
 import type { Product } from '../types/marketplace';
+
+const campusLocation = `Sede ${siteConfig.campus.name}`;
 
 export const products = [
   {
@@ -13,8 +17,18 @@ export const products = [
     categoryId: 'study-resources',
     status: 'available',
     images: [],
+    resourceType: 'study-guide',
     fileFormat: 'PDF',
     deliveryMethod: 'download',
+    language: 'Español',
+    pageCount: 35,
+    exerciseCount: 25,
+    academic: {
+      programs: ['Ingeniería de Sistemas'],
+      subject: 'Cálculo diferencial',
+      topics: ['Límites', 'Continuidad', 'Derivadas'],
+      difficulty: 'intermediate',
+    },
     createdAt: '2026-11-27T09:00:00-05:00',
   },
   {
@@ -30,7 +44,15 @@ export const products = [
     images: [],
     condition: 'good',
     stock: 1,
-    location: 'Cartagena de Indias',
+    campusId: siteConfig.campus.id,
+    location: campusLocation,
+    deliveryMethod: 'campus-pickup',
+    attributes: {
+      brand: 'Casio',
+      model: 'FX-991ES',
+      calculatorType: 'Científica',
+      includedAccessories: 'Tapa protectora',
+    },
     createdAt: '2026-11-26T10:00:00-05:00',
   },
   {
@@ -45,8 +67,18 @@ export const products = [
     categoryId: 'study-resources',
     status: 'available',
     images: [],
+    resourceType: 'solved-exercises',
     fileFormat: 'PDF',
     deliveryMethod: 'download',
+    language: 'Español',
+    pageCount: 42,
+    exerciseCount: 20,
+    academic: {
+      programs: ['Ingeniería de Sistemas'],
+      subject: 'Programación Orientada a Objetos',
+      topics: ['Clases y objetos', 'Herencia', 'Polimorfismo', 'Encapsulamiento'],
+      difficulty: 'intermediate',
+    },
     createdAt: '2026-11-25T11:00:00-05:00',
   },
   {
@@ -63,7 +95,16 @@ export const products = [
     images: [],
     condition: 'new',
     stock: 3,
-    location: 'Cartagena de Indias',
+    campusId: siteConfig.campus.id,
+    location: campusLocation,
+    deliveryMethod: 'campus-pickup',
+    attributes: {
+      reference: 'Kit compatible con Arduino Uno',
+      includedComponents: 'Placa de desarrollo, protoboard, cables, resistencias y LED',
+    },
+    academic: {
+      topics: ['Electrónica', 'Sistemas embebidos'],
+    },
     createdAt: '2026-11-24T12:00:00-05:00',
   },
   {
@@ -79,7 +120,13 @@ export const products = [
     images: [],
     condition: 'like-new',
     stock: 1,
-    location: 'Cartagena de Indias',
+    campusId: siteConfig.campus.id,
+    location: campusLocation,
+    deliveryMethod: 'campus-pickup',
+    academic: {
+      subject: 'Cálculo diferencial',
+      topics: ['Límites', 'Derivadas', 'Aplicaciones'],
+    },
     createdAt: '2026-11-23T09:00:00-05:00',
   },
   {
@@ -94,8 +141,18 @@ export const products = [
     categoryId: 'study-resources',
     status: 'available',
     images: [],
+    resourceType: 'study-guide',
     fileFormat: 'PDF',
     deliveryMethod: 'download',
+    language: 'Español',
+    pageCount: 48,
+    exerciseCount: 30,
+    academic: {
+      programs: ['Ingeniería de Sistemas'],
+      subject: 'Teoría de Autómatas y Lenguajes Formales',
+      topics: ['Autómatas finitos', 'Expresiones regulares', 'Lenguajes formales'],
+      difficulty: 'advanced',
+    },
     createdAt: '2026-11-22T10:00:00-05:00',
   },
   {
@@ -111,7 +168,16 @@ export const products = [
     images: [],
     condition: 'like-new',
     stock: 1,
-    location: 'Cartagena de Indias',
+    campusId: siteConfig.campus.id,
+    location: campusLocation,
+    deliveryMethod: 'campus-pickup',
+    attributes: {
+      materialType: 'Instrumentos de dibujo técnico',
+      includedComponents: 'Regla, escuadras, transportador y compás',
+    },
+    academic: {
+      subject: 'Dibujo técnico',
+    },
     createdAt: '2026-11-21T11:00:00-05:00',
   },
   {
@@ -127,7 +193,13 @@ export const products = [
     images: [],
     condition: 'good',
     stock: 1,
-    location: 'Cartagena de Indias',
+    campusId: siteConfig.campus.id,
+    location: campusLocation,
+    deliveryMethod: 'campus-pickup',
+    attributes: {
+      technicalSpecifications: 'Conectividad inalámbrica y diseño compacto',
+      includedAccessories: 'Receptor USB',
+    },
     createdAt: '2026-11-20T12:00:00-05:00',
   },
 ] as const satisfies readonly Product[];

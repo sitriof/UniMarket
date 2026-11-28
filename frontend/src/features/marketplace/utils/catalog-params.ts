@@ -1,5 +1,17 @@
-import { getCategoryBySlug } from '../services/marketplace.service';
-import type { ProductFilters, ProductType } from '../types/marketplace';
+import {
+  getAcademicPrograms,
+  getAcademicSubjects,
+  getCategoryBySlug,
+} from '../services/marketplace.service';
+
+import { ACADEMIC_RESOURCE_LABELS, PRODUCT_CONDITION_LABELS } from '../constants/product.constants';
+
+import type {
+  AcademicResourceType,
+  ProductCondition,
+  ProductFilters,
+  ProductType,
+} from '../types/marketplace';
 
 export type CatalogSearchParams = Record<string, string | string[] | undefined>;
 
@@ -18,11 +30,17 @@ function parsePrice(value: string): number | undefined {
 }
 
 function parseProductType(value: string): ProductType | undefined {
-  if (value === 'physical' || value === 'digital') {
-    return value;
-  }
+  return value === 'physical' || value === 'digital' ? value : undefined;
+}
 
-  return undefined;
+function parseResourceType(value: string): AcademicResourceType | undefined {
+  return Object.hasOwn(ACADEMIC_RESOURCE_LABELS, value)
+    ? (value as AcademicResourceType)
+    : undefined;
+}
+
+function parseCondition(value: string): ProductCondition | undefined {
+  return Object.hasOwn(PRODUCT_CONDITION_LABELS, value) ? (value as ProductCondition) : undefined;
 }
 
 function parseSort(value: string): NonNullable<ProductFilters['sortBy']> {
@@ -47,9 +65,9 @@ export function parseCatalogParams(params: CatalogSearchParams): CatalogParamsRe
 
   const query = getSingleParam(params.q).slice(0, 120);
 
-  const categoryValue = getSingleParam(params.categoria);
+  const rawCategory = getSingleParam(params.categoria);
 
-  const category = categoryValue && getCategoryBySlug(categoryValue) ? categoryValue : undefined;
+  const category = rawCategory && getCategoryBySlug(rawCategory) ? rawCategory : undefined;
 
   const type = parseProductType(getSingleParam(params.tipo));
 
@@ -71,6 +89,29 @@ export function parseCatalogParams(params: CatalogSearchParams): CatalogParamsRe
     errors.push('El precio mínimo no puede superar el precio máximo.');
   }
 
+  const rawProgram = getSingleParam(params.programa);
+  const rawSubject = getSingleParam(params.asignatura);
+
+  const program = getAcademicPrograms().find((item) => item === rawProgram);
+
+  const subject = getAcademicSubjects().find((item) => item === rawSubject);
+
+  const resourceType = parseResourceType(getSingleParam(params.recurso));
+
+  const condition = parseCondition(getSingleParam(params.condicion));
+
+  if (type === 'physical' && resourceType) {
+    errors.push('El tipo de recurso académico solo aplica a productos digitales.');
+  }
+
+  if (type === 'digital' && condition) {
+    errors.push('La condición física no aplica a productos digitales.');
+  }
+
+  if (resourceType && condition) {
+    errors.push('Selecciona un tipo de recurso digital o una condición física, no ambos.');
+  }
+
   const sortBy = parseSort(getSingleParam(params.orden));
 
   return {
@@ -80,6 +121,10 @@ export function parseCatalogParams(params: CatalogSearchParams): CatalogParamsRe
       type,
       minPrice,
       maxPrice,
+      program,
+      subject,
+      resourceType,
+      condition,
       sortBy,
     },
     errors,

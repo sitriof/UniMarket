@@ -5,8 +5,12 @@ import { Button } from '@/components/ui/Button';
 
 import type { Category, ProductFilters } from '../types/marketplace';
 
+import { ACADEMIC_RESOURCE_LABELS, PRODUCT_CONDITION_LABELS } from '../constants/product.constants';
+
 interface CatalogFiltersProps {
   readonly categories: readonly Category[];
+  readonly programs: readonly string[];
+  readonly subjects: readonly string[];
   readonly filters: ProductFilters;
   readonly errors: readonly string[];
 }
@@ -20,7 +24,13 @@ const productTypes = [
   { label: 'Productos digitales', value: 'digital' },
 ] as const;
 
-export function CatalogFilters({ categories, filters, errors }: CatalogFiltersProps) {
+export function CatalogFilters({
+  categories,
+  programs,
+  subjects,
+  filters,
+  errors,
+}: CatalogFiltersProps) {
   return (
     <aside
       aria-labelledby="catalog-filters-heading"
@@ -104,6 +114,100 @@ export function CatalogFilters({ categories, filters, errors }: CatalogFiltersPr
             ))}
           </div>
         </fieldset>
+
+        {/* Academic filters */}
+        <fieldset className="space-y-4 border-t border-border pt-5">
+          <legend className="pr-2 text-sm font-semibold">Información académica</legend>
+
+          <div>
+            <label htmlFor="catalog-program" className="mb-2 block text-sm font-medium">
+              Programa académico
+            </label>
+
+            <select
+              id="catalog-program"
+              name="programa"
+              defaultValue={filters.program ?? ''}
+              className={fieldClassName}
+            >
+              <option value="">Todos los programas</option>
+
+              {programs.map((program) => (
+                <option key={program} value={program}>
+                  {program}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="catalog-subject" className="mb-2 block text-sm font-medium">
+              Asignatura
+            </label>
+
+            <select
+              id="catalog-subject"
+              name="asignatura"
+              defaultValue={filters.subject ?? ''}
+              className={fieldClassName}
+            >
+              <option value="">Todas las asignaturas</option>
+
+              {subjects.map((subject) => (
+                <option key={subject} value={subject}>
+                  {subject}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label htmlFor="catalog-resource" className="mb-2 block text-sm font-medium">
+              Tipo de recurso digital
+            </label>
+
+            <select
+              id="catalog-resource"
+              name="recurso"
+              defaultValue={filters.resourceType ?? ''}
+              className={fieldClassName}
+            >
+              <option value="">Todos los recursos</option>
+
+              {Object.entries(ACADEMIC_RESOURCE_LABELS).map(([value, label]) => (
+                <option key={value} value={value}>
+                  {label}
+                </option>
+              ))}
+            </select>
+
+            <p className="mt-2 text-xs text-muted">Aplica únicamente a productos digitales.</p>
+          </div>
+        </fieldset>
+
+        {/* Physical product condition */}
+        <div className="border-t border-border pt-5">
+          <label htmlFor="catalog-condition" className="mb-2 block text-sm font-semibold">
+            Condición del producto
+          </label>
+
+          <select
+            id="catalog-condition"
+            name="condicion"
+            defaultValue={filters.condition ?? ''}
+            className={fieldClassName}
+          >
+            <option value="">Todas las condiciones</option>
+
+            {Object.entries(PRODUCT_CONDITION_LABELS).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+
+          <p className="mt-2 text-xs text-muted">Aplica únicamente a productos físicos.</p>
+        </div>
 
         {/* Price range */}
         <fieldset className="border-t border-border pt-5">
