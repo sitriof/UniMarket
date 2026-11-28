@@ -28,9 +28,12 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-shadow hover:shadow-md">
       {/* Product image */}
-      <div
+      <Link
+        href={`/productos/${product.slug}`}
+        aria-label={`Ver detalles de ${product.title}`}
+        tabIndex={-1}
         className={cn(
-          'relative aspect-square overflow-hidden',
+          'relative block aspect-square overflow-hidden',
           isDigital ? 'bg-accent' : 'bg-background',
         )}
       >
@@ -65,7 +68,7 @@ export function ProductCard({ product }: ProductCardProps) {
         >
           {status.label}
         </span>
-      </div>
+      </Link>
 
       {/* Product information */}
       <div className="flex flex-1 flex-col gap-2 p-4">
