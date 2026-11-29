@@ -9,7 +9,7 @@ import type { CatalogSearchParams } from '@/features/marketplace/utils/catalog-p
 export const metadata = publicMetadata(
   '/productos',
   'Productos y recursos académicos',
-  'Compra calculadoras, apuntes, guías de estudio y ejercicios resueltos en UniMarket, marketplace universitario de Cartagena.',
+  'Explora calculadoras, apuntes, guías y ejercicios resueltos en el marketplace universitario de Cartagena. Proyecto académico con pagos simulados.',
 );
 export default function ProductsPage({
   searchParams,

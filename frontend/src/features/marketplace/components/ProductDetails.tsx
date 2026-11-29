@@ -1,4 +1,5 @@
 import { Recognition } from '@/features/growth/Recognition';
+import { ProductBreadcrumbStructuredData } from '@/components/seo/StructuredData';
 import { ReportEntry } from '@/features/community/ReportEntry';
 import { productRating, productReviews, sellerRating } from '@/features/reviews/service';
 import { Rating, ReviewList } from '@/features/reviews/Rating';
@@ -27,6 +28,7 @@ export async function ProductDetails({product}:ProductDetailsProps){
   const academic=product.academic;
   const hasAcademic=!!(academic?.faculty||academic?.programs?.length||academic?.subject||academic?.topics?.length||academic?.recommendedSemester!==undefined);
   return <div className="space-y-6 sm:space-y-8">
+    <ProductBreadcrumbStructuredData slug={product.slug} title={product.title}/>
     <nav aria-label="Ruta de navegación" className="space-y-3"><Link href="/productos" className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-foreground"><ArrowLeft className="size-4"/> Volver al catálogo</Link><ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm"><li><Link href="/" className="text-muted hover:underline">Inicio</Link></li><li aria-hidden><ChevronRight className="size-4 text-muted"/></li><li><Link href="/productos" className="text-muted hover:underline">Productos</Link></li>{category&&<><li aria-hidden><ChevronRight className="size-4 text-muted"/></li><li><Link href={`/productos?categoria=${encodeURIComponent(category.slug)}`} className="text-muted hover:underline">{category.name}</Link></li></>}<li aria-hidden><ChevronRight className="size-4 text-muted"/></li><li aria-current="page" className="min-w-0 font-medium wrap-anywhere">{product.title}</li></ol></nav>
     <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:gap-8">
       <div className="min-w-0 space-y-4">

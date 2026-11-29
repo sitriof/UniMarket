@@ -8,8 +8,8 @@ import { CategoryDirectory } from '@/features/marketplace/components/CategoryDir
 
 export const metadata = publicMetadata(
   '/categorias',
-  'Categorías de productos',
-  'Explora apuntes, guías, libros, tecnología y materiales universitarios en UniMarket.',
+  'Categorías de productos universitarios',
+  'Explora categorías de apuntes, guías, libros, tecnología y materiales universitarios en UniMarket, proyecto académico en Cartagena.',
 );
 
 async function Content() {

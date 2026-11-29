@@ -15,7 +15,7 @@ import { tutorRating, tutoringRating, tutoringReviews } from '@/features/reviews
 import { Rating, ReviewList } from '@/features/reviews/Rating';
 import { ReserveButton } from '@/features/tutoring/ReserveButton';
 import { formatCurrency } from '@/lib/formatters';
-export const metadata=publicMetadata('/tutorias','Tutorías académicas en Cartagena','Encuentra tutorías virtuales y presenciales, apoyo académico y asesorías entre estudiantes en UniMarket.');
+export const metadata=publicMetadata('/tutorias','Tutorías académicas en Cartagena','Encuentra tutorías virtuales y presenciales entre estudiantes en Cartagena. UniMarket es un proyecto académico con reservas y pagos simulados.');
 type Props={searchParams:Promise<SearchParams>};
 type Service=Awaited<ReturnType<typeof catalogue>>['rows'][number];
 const dateLabel=(d:Date)=>d.toLocaleDateString('es-CO',{timeZone:'America/Bogota',weekday:'long',day:'numeric',month:'long',year:'numeric'});
