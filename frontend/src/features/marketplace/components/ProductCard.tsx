@@ -1,5 +1,8 @@
+import {productRating} from '@/features/reviews/service';
+import {Rating} from '@/features/reviews/Rating';
 import { Download, FileText, ImageOff, MapPin, Package } from 'lucide-react';
 import Image from 'next/image';
+import { FavoriteButton } from '@/features/shopping/Actions';
 import Link from 'next/link';
 
 import { formatCurrency } from '@/lib/formatters';
@@ -19,8 +22,8 @@ interface ProductCardProps {
   readonly product: Product;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
-  const category = getCategoryById(product.categoryId);
+export async function ProductCard({ product }: ProductCardProps) {
+  const [category, rating] = await Promise.all([getCategoryById(product.categoryId), productRating(product.id)]);
   const image = product.images[0];
   const status = PRODUCT_STATUS_CONFIG[product.status];
 
@@ -28,6 +31,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-shadow hover:shadow-md">
+      <div className="relative">
       {/* Product image */}
       <Link
         href={`/productos/${product.slug}`}
@@ -43,6 +47,7 @@ export function ProductCard({ product }: ProductCardProps) {
             src={image.src}
             alt={image.alt}
             fill
+            unoptimized
             sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
             className="object-contain p-4"
           />
@@ -71,6 +76,8 @@ export function ProductCard({ product }: ProductCardProps) {
         </span>
       </Link>
 
+      <div className="absolute right-2 top-2"><FavoriteButton productId={product.id} /></div>
+      </div>
       {/* Product information */}
       <div className="flex flex-1 flex-col gap-2 p-4">
         <p className="text-xs font-medium text-muted">{category?.name ?? 'Otros'}</p>
@@ -85,6 +92,7 @@ export function ProductCard({ product }: ProductCardProps) {
           {formatCurrency(product.price)}
         </p>
 
+        <Rating average={rating._avg.rating} count={rating._count.rating} label="Producto"/>
         <p className="text-xs text-muted">
           {product.type === 'physical'
             ? PRODUCT_CONDITION_LABELS[product.condition]

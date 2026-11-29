@@ -1,0 +1,4 @@
+# Paquete 02 — Favoritos y carrito
+Extraer en frontend. Ejecutar npm run typecheck y npm run dev. No requiere npm install ni cambios de Prisma.
+Probar con dos cuentas distintas. Favoritos y carrito requieren sesión. Comprar ahora conserva la cantidad existente si es mayor y abre el carrito. Los recursos digitales solo admiten una unidad. El pago permanece deshabilitado; no se reserva inventario. Los elementos no disponibles permanecen visibles para poder retirarlos. Los contadores se actualizan mediante evento local y al recuperar foco. No hay sincronización instantánea entre pestañas.
+Pruebas: favorito desde catálogo y detalle, eliminación, persistencia tras cerrar sesión, carrito físico y digital, cantidad superior al stock, compra propia rechazada, producto pausado, vaciar con confirmación, aislamiento entre cuentas.

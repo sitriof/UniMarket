@@ -1,0 +1,21 @@
+import { connection } from 'next/server';
+import Link from 'next/link';
+import { ArrowRight, CalendarDays, GraduationCap } from 'lucide-react';
+import { Container } from '@/components/ui/Container';
+import { catalogue } from '@/features/tutoring/service';
+import { catalogueUrl, defaults, modalityLabels } from '@/features/tutoring/catalogue-model';
+import { Avatar } from '@/features/profiles/Avatar';
+import { tutoringRating } from '@/features/reviews/service';
+import { Rating } from '@/features/reviews/Rating';
+import { formatCurrency } from '@/lib/formatters';
+
+export async function TutoringSection() {
+  await connection();
+  const { rows } = await catalogue({...defaults,available:true});
+  const services=rows.filter(s=>s.slots.length>0).slice(0,3);
+  const ratings=await Promise.all(services.map(s=>tutoringRating(s.id)));
+  return <section aria-labelledby="home-tutoring" className="py-7 sm:py-10"><Container>
+    <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-sm"><div className="relative isolate overflow-hidden bg-secondary p-6 text-white sm:p-8"><div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-28 -z-10 size-80 rounded-full border-[32px] border-primary/20"/><div className="flex flex-wrap items-end justify-between gap-4"><div className="max-w-xl"><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary"><GraduationCap className="size-5"/> Aprende en comunidad</p><h2 id="home-tutoring" className="mt-3 text-2xl font-bold sm:text-3xl">Refuerza lo que estás aprendiendo.</h2><p className="mt-2 text-sm leading-relaxed text-gray-300">Encuentra tutorías virtuales o presenciales y reserva una hora de acompañamiento académico.</p></div><Link href="/tutorias" className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-primary-foreground hover:bg-primary-hover">Ver todas las tutorías <ArrowRight className="size-4"/></Link></div></div>
+    <div className="p-4 sm:p-6">{services.length?<ul className="grid gap-4 md:grid-cols-3">{services.map((s,i)=><li key={s.id} className="min-w-0"><article className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-background p-4 sm:p-5"><div className="flex flex-wrap items-center gap-2"><span className="rounded-lg bg-accent px-2.5 py-1.5 text-xs font-semibold">{modalityLabels[s.modality]}</span><span className="text-xs font-semibold text-success-foreground">Con horarios</span></div><h3 className="wrap-anywhere text-lg font-bold leading-snug">{s.title}</h3><p className="line-clamp-2 text-sm text-muted">{s.description}</p><Link href={`/perfil/${s.tutor.id}`} className="flex min-w-0 items-center gap-3 rounded-xl bg-surface p-3 hover:bg-accent"><Avatar {...s.tutor}/><div className="min-w-0"><p className="text-xs text-muted">Tutor</p><p className="break-words text-sm font-bold">{s.tutor.name}</p>{s.tutor.publicProgram&&<p className="break-words text-xs text-muted">{s.tutor.publicProgram}</p>}</div></Link><Rating average={ratings[i]._avg.rating} count={ratings[i]._count.rating} label="Valoración del servicio"/><div className="mt-auto space-y-3 border-t border-border pt-3"><p className="text-xl font-bold">{formatCurrency(s.hourlyPrice)} <span className="text-xs font-normal text-muted">/ hora</span></p><p className="flex items-start gap-2 text-xs text-muted"><CalendarDays className="size-4 shrink-0"/> Próximo: {s.slots[0].startsAt.toLocaleString('es-CO',{timeZone:'America/Bogota',dateStyle:'medium',timeStyle:'short'})}</p><Link href={catalogueUrl({...defaults,servicio:s.id})} className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-3 text-sm font-bold text-primary-foreground hover:bg-primary-hover">Ver horarios <ArrowRight className="size-4"/></Link></div></article></li>)}</ul>:<div className="rounded-2xl border border-dashed border-border p-6 text-center"><GraduationCap className="mx-auto mb-2 size-9 text-muted"/><p className="font-bold">Por ahora no hay horarios disponibles</p><p className="mt-2 text-sm text-muted">Consulta los servicios publicados o comparte tus conocimientos como tutor.</p><Link href="/tutorias" className="mt-4 inline-flex rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold">Explorar tutorías</Link></div>}</div></div>
+  </Container></section>;
+}

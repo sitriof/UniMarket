@@ -1,4 +1,5 @@
 import { Search } from 'lucide-react';
+import Form from 'next/form';
 
 import { cn } from '@/lib/utils';
 
@@ -8,9 +9,8 @@ interface SearchBarProps {
 
 export function SearchBar({ className }: SearchBarProps) {
   return (
-    <form
+    <Form
       action="/productos"
-      method="get"
       role="search"
       aria-label="Buscar en UniMarket"
       className={cn(
@@ -41,6 +41,6 @@ export function SearchBar({ className }: SearchBarProps) {
       >
         <Search className="size-5" aria-hidden="true" />
       </button>
-    </form>
+    </Form>
   );
 }

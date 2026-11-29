@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { catalogueUrl, defaults, invalidRange, matchingModalities, pageCount, parseFilters } from '../src/features/tutoring/catalogue-model';
+const f=parseFilters({q:'  cálculo  ',area:'Ciencias exactas y naturales',modality:'VIRTUAL',min:'5000',max:'20000',available:'1',sort:'price-asc',page:'3'});
+assert.equal(f.q,'cálculo');assert.equal(f.area,'Ciencias exactas y naturales');assert.equal(f.min,'5000');assert.equal(f.max,'20000');assert.equal(f.modality,'VIRTUAL');assert.equal(f.available,true);assert.equal(f.sort,'price-asc');assert.equal(f.page,3);
+assert.deepEqual(parseFilters(Object.fromEntries(new URL(catalogueUrl(f),'https://test.invalid').searchParams)),f);
+assert.equal(catalogueUrl(defaults),'/tutorias');assert.equal(invalidRange(f),false);assert.equal(invalidRange({...f,min:'20001'}),true);assert.equal(invalidRange({...f,min:''}),false);
+assert.deepEqual(matchingModalities('VIRTUAL'),['VIRTUAL','MIXTA']);assert.deepEqual(matchingModalities('PRESENCIAL'),['PRESENCIAL','MIXTA']);assert.deepEqual(matchingModalities('MIXTA'),['MIXTA']);assert.equal(matchingModalities(''),undefined);
+assert.deepEqual(parseFilters({min:'-1',max:'1000001',area:'inválida',sort:'bad',page:'-1',modality:'bad',available:'true',q:['no'],servicio:'bad'}),defaults);
+assert.equal(parseFilters({min:'0',max:'1000000',page:'999999'}).page,10000);assert.equal(parseFilters({min:'0'}).min,'0');assert.equal(parseFilters({servicio:'dba6a30b-6c99-48d6-bfc9-d98a29a69011'}).servicio,'dba6a30b-6c99-48d6-bfc9-d98a29a69011');assert.equal(pageCount(0),1);assert.equal(pageCount(12),1);assert.equal(pageCount(13),2);
+console.log('24 comprobaciones de filtros, URL y paginación correctas.');

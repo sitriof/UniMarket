@@ -1,0 +1,7 @@
+# Paquete 08.1 — Perfiles públicos y reputación personal
+Aplicar sobre la exportación del 28/11/2026 después de 08. Backup de código, PostgreSQL y storage. Detener Next.js, extraer en frontend, prisma validate/db push/generate con --config prisma7.config.ts, npm run typecheck, npm run dev. Sin dependencias ni secretos nuevos.
+- Mi cuenta > Mi perfil: datos opcionales y foto pública WebP, máximo 5 MB. Se conserva el nombre registrado. Los perfiles activos son públicos, sin correo, teléfono ni ingresos. No indexados inicialmente.
+- Opiniones personales independientes: una por pedido, destinatario y rol. Solo después de todas las entregas del vendedor o sesiones del tutor en ese pedido, pago aprobado. Las anteriores opiniones siguen siendo del producto o servicio.
+- Perfil con hasta 40 productos, 40 servicios, 50 opiniones recientes en total; promedios sobre todas las elegibles. Ventas cuentan líneas entregadas, no unidades ni pedidos. Los servicios muestran enlace al catálogo filtrado.
+- Pruebas: editar datos, subir/reemplazar/eliminar imagen, rechazar archivos incorrectos y solicitudes ajenas, consultar perfil sin sesión, valorar pedido histórico entregado y tutoría completada, impedir duplicados y pedidos no pagados, verificar que una publicación agotada no afecta reputación personal, comprobar pagos y mensajes.
+- Sin moderación ni controles de visibilidad granulares todavía. Revisar consentimiento y privacidad antes de producción. Compilación completa y pruebas DB pendientes en equipo local.

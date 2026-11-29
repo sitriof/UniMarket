@@ -1,0 +1,9 @@
+import 'dotenv/config';
+import {PrismaPg} from '@prisma/adapter-pg';
+import {PrismaClient} from '../src/generated/prisma/client';
+const prisma=new PrismaClient({adapter:new PrismaPg({connectionString:process.env.DATABASE_URL!})});
+const heading='## Invitaciones y reconocimientos (paquete 11.2)';
+const section=`${heading}
+Si introduces voluntariamente un código de invitación al registrarte, se conserva la relación entre tu cuenta y la cuenta que te invitó. El código contiene un identificador público de perfil, no una contraseña ni un token de acceso. El usuario que invita puede ver cantidades agregadas de referidos activos y de referidos activos con compras aprobadas en Sandbox, pero no sus nombres, correos ni detalles de compra. No existen recompensas monetarias. Las insignias públicas se calculan con valoraciones personales verificadas, visibles y no moderadas; pueden desaparecer si los criterios dejan de cumplirse. La información se conserva durante el proyecto académico junto con los registros operativos. Puedes registrarte sin código.`;
+async function main(){const doc=await prisma.contentPage.findUnique({where:{slug:'privacidad'}});if(!doc?.isPublished)throw new Error('Publica la política de privacidad desde CMS.');if(doc.content.includes(heading)){console.log('La sección de invitaciones ya está presente.');return;}const content=doc.content.trim()+'\n\n'+section;if(content.length>30000)throw new Error('El documento supera el límite del CMS; actualízalo manualmente.');const result=await prisma.contentPage.updateMany({where:{id:doc.id,updatedAt:doc.updatedAt},data:{content,version:'1.2-referidos'}});if(!result.count)throw new Error('El documento cambió. Revisa CMS y reintenta.');console.log('Política de privacidad actualizada. No se modificaron consentimientos anteriores.');}
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>prisma.$disconnect());

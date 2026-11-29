@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { AnalyticsPreferences } from '@/features/analytics/Tracker';
 
 import { Container } from '@/components/ui/Container';
 import { siteConfig } from '@/config/site';
@@ -9,6 +10,7 @@ const footerSections = [
   {
     title: 'Marketplace',
     links: [
+      {label:'Promociones',href:'/promociones'},
       {
         label: 'Productos',
         href: '/productos',
@@ -32,16 +34,17 @@ const footerSections = [
     links: [
       {
         label: 'Sobre nosotros',
-        href: '/nosotros',
+        href: '/informacion/nosotros',
       },
       {
         label: 'Ayuda',
-        href: '/ayuda',
+        href: '/informacion/ayuda',
       },
       {
         label: 'Contacto',
-        href: '/contacto',
+        href: '/informacion/contacto',
       },
+      { label: 'Soporte y reportes', href: '/mi-cuenta/soporte' },
     ],
   },
   {
@@ -49,12 +52,14 @@ const footerSections = [
     links: [
       {
         label: 'Términos y condiciones',
-        href: '/terminos',
+        href: '/informacion/terminos',
       },
       {
         label: 'Política de privacidad',
-        href: '/privacidad',
+        href: '/informacion/privacidad',
       },
+      {label: 'Pagos, entregas y cancelaciones', href: '/informacion/pagos-entregas'},
+      {label: 'Normas de la comunidad', href: '/informacion/uso-aceptable'},
     ],
   },
 ] as const;
@@ -107,6 +112,7 @@ export function Footer() {
             © {siteConfig.copyrightYear} {siteConfig.name}. Todos los derechos reservados.
           </p>
 
+          <div className="mt-3 text-center"><AnalyticsPreferences/></div>
           <p className="mt-2 text-center text-xs text-gray-400">
             Proyecto académico independiente.
           </p>

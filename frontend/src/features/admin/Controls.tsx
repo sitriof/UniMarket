@@ -1,0 +1,27 @@
+'use client';
+import { useState,useRef } from 'react';
+import { useRouter } from 'next/navigation';
+import { ShieldBan, RotateCcw, Save, Globe, LoaderCircle } from 'lucide-react';
+import { Button } from '@/components/ui/Button';
+import { useConfirm,useToast } from '@/components/providers/FeedbackProvider';
+import { shoppingRequest,errorMessage } from '@/features/shopping/client';
+const field='w-full rounded-lg border border-input-border bg-surface px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-primary';
+export function ModerateButton({entity,id,blocked}:{entity:string;id:string;blocked:boolean}){
+ const [open,setOpen]=useState(false);const [reason,setReason]=useState('');const [busy,setBusy]=useState(false);const lock=useRef(false);const toast=useToast();const confirm=useConfirm();const router=useRouter();
+ const label=blocked?'Restaurar':entity==='user'?'Suspender':'Ocultar';
+ async function submit(){if(lock.current||reason.trim().length<5)return;lock.current=true;setBusy(true);try{
+ if(!await confirm({title:label+' registro',description:'Se registrará el motivo en el historial administrativo. No se eliminarán los datos.',confirmLabel:label,danger:!blocked}))return;
+ await shoppingRequest('admin/moderation','POST',{entity,id,blocked:!blocked,reason});setOpen(false);setReason('');toast.success('Estado actualizado.');router.refresh();
+ }catch(e){toast.error(errorMessage(e));}finally{lock.current=false;setBusy(false);}}
+ return <div className="space-y-2"><Button size="sm" variant={blocked?'outline':'danger'} onClick={()=>setOpen(v=>!v)} disabled={busy} aria-expanded={open}>{blocked?<RotateCcw className="size-4"/>:<ShieldBan className="size-4"/>}{label}</Button>{open&&<div className="min-w-48 space-y-2 rounded-lg border border-border bg-background p-3"><label className="block text-xs font-semibold">Motivo administrativo<textarea className={field+' mt-1'} rows={2} maxLength={500} value={reason} onChange={e=>setReason(e.target.value)} disabled={busy}/></label><div className="flex flex-wrap gap-2"><Button size="sm" disabled={busy||reason.trim().length<5} onClick={submit}>{busy?'Procesando…':'Confirmar'}</Button><Button size="sm" variant="ghost" disabled={busy} onClick={()=>setOpen(false)}>Cancelar</Button></div></div>}</div>;
+}
+type PageData={slug:string;title:string;content:string;version:string;isPublished:boolean};
+export function ContentEditor({initial}:{initial?:PageData}){
+ const [slug,setSlug]=useState(initial?.slug??'');const [title,setTitle]=useState(initial?.title??'');const [content,setContent]=useState(initial?.content??'');const [version,setVersion]=useState(initial?.version??'1.0');const [reason,setReason]=useState('');const [busy,setBusy]=useState(false);const lock=useRef(false);const router=useRouter();const toast=useToast();const confirm=useConfirm();
+ async function save(isPublished:boolean){if(lock.current)return;lock.current=true;setBusy(true);try{
+ if(!await confirm({title:isPublished?'Publicar contenido':'Guardar borrador',description:isPublished?'El texto será visible públicamente.':'Si la página estaba publicada, dejará de ser visible.',confirmLabel:isPublished?'Publicar':'Guardar'}))return;
+ const result=await shoppingRequest<{slug:string}>('admin/content','POST',{slug,title,content,version,isPublished,reason});toast.success(isPublished?'Contenido publicado.':'Borrador guardado.');router.replace('/admin?section=content&edit='+encodeURIComponent(result.slug));router.refresh();setReason('');
+ }catch(e){toast.error(errorMessage(e));}finally{lock.current=false;setBusy(false);}}
+ const valid=/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)&&slug.length<=80&&title.trim().length>=3&&content.trim().length>0&&version.trim().length>0&&reason.trim().length>=5;
+ return <div className="space-y-4 rounded-2xl border border-border bg-surface p-5 shadow-sm"><div><h2 className="text-lg font-bold">{initial?'Editar página':'Nueva página'}</h2><p className="mt-1 text-sm text-muted">Texto plano, sin HTML. Guardar borrador retira la versión pública actual.</p></div><fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2"><label className="space-y-1 text-sm font-medium">Ruta (slug)<input className={field} value={slug} onChange={e=>setSlug(e.target.value)} disabled={!!initial||busy} maxLength={80} placeholder="ej. nosotros"/></label><label className="space-y-1 text-sm font-medium">Versión<input className={field} value={version} onChange={e=>setVersion(e.target.value)} maxLength={30}/></label><label className="space-y-1 text-sm font-medium sm:col-span-2">Título<input className={field} value={title} onChange={e=>setTitle(e.target.value)} maxLength={150}/></label><label className="space-y-1 text-sm font-medium sm:col-span-2">Contenido<textarea className={field} rows={12} value={content} onChange={e=>setContent(e.target.value)} maxLength={30000}/><span className="text-xs text-muted">{content.length}/30.000 caracteres</span></label><label className="space-y-1 text-sm font-medium sm:col-span-2">Motivo del cambio<input className={field} value={reason} onChange={e=>setReason(e.target.value)} maxLength={500}/></label></fieldset><div className="flex flex-wrap gap-2"><Button variant="outline" disabled={busy||!valid} onClick={()=>save(false)}>{busy?<LoaderCircle className="size-4 animate-spin"/>:<Save className="size-4"/>} Guardar borrador</Button><Button disabled={busy||!valid} onClick={()=>save(true)}><Globe className="size-4"/> Publicar</Button></div></div>;
+}

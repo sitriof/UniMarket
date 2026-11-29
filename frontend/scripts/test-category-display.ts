@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { categoryHref, categoryTotals, featuredCategories, filterCategories, type CategorySummary } from '../src/features/marketplace/utils/category-display';
+const row = (id:string,name:string,description:string,availableCount:number):CategorySummary => ({id,name,description,availableCount,slug:id,icon:'layout-grid',attributeKeys:[]});
+const categories = [row('tech','Tecnología','Equipos y accesorios',3),row('books','Libros','Lectura académica',5),row('notes','Apuntes','Guías de cálculo',5),row('other','Otros','Artículos universitarios',0),row('calc','Calculadoras','Científicas',1)];
+let n=0;
+function test(name:string,fn:()=>void){fn();n++;console.log('OK:',name);}
+test('Totales reales',()=>assert.deepEqual(categoryTotals(categories),{categories:5,withOffer:4,products:14}));
+test('Totales vacíos',()=>assert.deepEqual(categoryTotals([]),{categories:0,withOffer:0,products:0}));
+test('Nombre A–Z',()=>assert.deepEqual(filterCategories(categories).map(c=>c.id),['notes','calc','books','other','tech']));
+test('Mayor oferta y desempate por nombre',()=>assert.deepEqual(filterCategories(categories,'',false,'offer').map(c=>c.id),['notes','books','tech','calc','other']));
+test('Búsqueda sin tildes',()=>assert.equal(filterCategories(categories,'tecnologia')[0].id,'tech'));
+test('Búsqueda por descripción',()=>assert.equal(filterCategories(categories,'calculo')[0].id,'notes'));
+test('Mayúsculas y espacios',()=>assert.equal(filterCategories(categories,'  LIBROS  ')[0].id,'books'));
+test('Varias palabras',()=>assert.equal(filterCategories(categories,'guías apuntes')[0].id,'notes'));
+test('Todas las palabras deben coincidir',()=>assert.equal(filterCategories(categories,'libros tecnologia').length,0));
+test('Filtro de oferta',()=>assert.equal(filterCategories(categories,'',true).length,4));
+test('Filtro combinado',()=>assert.equal(filterCategories(categories,'otros',true).length,0));
+test('Categoría sin oferta sigue visible por defecto',()=>assert.equal(filterCategories(categories,'otros')[0].availableCount,0));
+test('Destacadas máximo tres',()=>assert.deepEqual(featuredCategories(categories).map(c=>c.id),['notes','books','tech']));
+test('Destacadas sin oferta',()=>assert.deepEqual(featuredCategories([categories[3]]),[]));
+test('No modifica orden original',()=>{filterCategories(categories,'',false,'offer');assert.equal(categories[0].id,'tech');});
+test('Enlace al filtro existente',()=>assert.equal(categoryHref('libros'),'/productos?categoria=libros'));
+test('Codificación segura de slug',()=>{const url=new URL(categoryHref('a&tipo=digital/á'),'http://localhost');assert.equal(url.searchParams.get('categoria'),'a&tipo=digital/á');assert.equal(url.searchParams.has('tipo'),false);});
+console.log(`${n} pruebas correctas`);

@@ -43,6 +43,7 @@ export type ProductAttributeKey =
 export type ProductAttributes = Readonly<Partial<Record<ProductAttributeKey, string>>>;
 
 export interface AcademicMetadata {
+  readonly faculty?: string;
   readonly programs?: readonly string[];
   readonly subject?: string;
   readonly recommendedSemester?: number;
@@ -118,6 +119,7 @@ export interface ProductFilters {
   minPrice?: number;
   maxPrice?: number;
 
+  faculty?: string;
   program?: string;
   subject?: string;
   semester?: number;

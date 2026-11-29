@@ -39,3 +39,36 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+node_modules/
+dist/
+.env
+
+/src/generated/prisma
+
+# User uploaded files
+/storage/
+
+# Prisma generated client
+/src/generated/prisma/
+
+
+# AI development tools
+/.agents/
+/.claude/
+/.windsurf/
+/skills-lock.json
+
+# Generated Swagger assets
+/public/swagger-assets/
+
+# Database backups
+*.dump
+*.backup
+*.sql.gz
+/backups/
+
+# Private keys
+*.key
+*.pfx
+*.p12
+

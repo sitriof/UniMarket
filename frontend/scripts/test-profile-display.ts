@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { normalizeProfile, profileChanged, profileCompletion, photoError, maxPhotoBytes } from '../src/features/profiles/profile-display';
+const empty = { bio: '', publicProgram: '', publicFaculty: '' };
+const all = { bio: 'Tutor de Java', publicProgram: 'Ingeniería de Sistemas', publicFaculty: 'Ingeniería' };
+assert.deepEqual(normalizeProfile({bio:'  Hola  ',publicProgram:' A ',publicFaculty:'  '}), {bio:'Hola',publicProgram:'A',publicFaculty:''});
+assert.equal(profileChanged(empty, {...empty,bio:'  '}),false);
+assert.equal(profileChanged(empty, all),true);
+assert.equal(profileChanged(all, {...all,publicProgram:'Otra carrera'}),true);
+assert.equal(profileChanged(all, {...all,publicFaculty:' Ingeniería '}),false);
+assert.equal(profileChanged(all, empty),true);
+assert.equal(profileCompletion(empty,false).percent,0);
+assert.equal(profileCompletion(empty,true).percent,25);
+assert.equal(profileCompletion({...empty,bio:'  '},false).percent,0);
+assert.equal(profileCompletion({...empty,bio:'Hola'},true).percent,50);
+assert.equal(profileCompletion(all,false).percent,75);
+assert.equal(profileCompletion(all,true).percent,100);
+assert.equal(photoError({size:maxPhotoBytes,type:'image/jpeg'}),null);
+assert.equal(photoError({size:100,type:'image/png'}),null);
+assert.equal(photoError({size:100,type:'image/webp'}),null);
+assert.equal(photoError({size:100,type:''}),null); // server still checks the actual bytes
+assert.ok(photoError({size:maxPhotoBytes+1,type:'image/jpeg'}));
+assert.ok(photoError({size:0,type:'image/png'}));
+assert.ok(photoError({size:100,type:'image/svg+xml'}));
+console.log('19 comprobaciones de perfil satisfactorias.');

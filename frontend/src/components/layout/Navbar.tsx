@@ -2,20 +2,18 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Suspense } from 'react';
 
 import { siteConfig } from '@/config/site';
 import { cn } from '@/lib/utils';
+import { isNavigationActive } from '@/lib/navigation';
 
-export function Navbar() {
-  const pathname = usePathname();
+function NavigationLinks({ pathname }: { readonly pathname: string | null }) {
 
   return (
     <nav aria-label="Navegación principal" className="hidden items-center gap-8 lg:flex">
       {siteConfig.navigation.map((item) => {
-        const isActive =
-          item.href === '/'
-            ? pathname === '/'
-            : pathname === item.href || pathname.startsWith(`${item.href}/`);
+        const isActive = isNavigationActive(pathname, item.href);
 
         return (
           <Link
@@ -35,5 +33,18 @@ export function Navbar() {
         );
       })}
     </nav>
+  );
+}
+
+function ActiveNavigation() {
+  const pathname = usePathname();
+  return <NavigationLinks pathname={pathname} />;
+}
+
+export function Navbar() {
+  return (
+    <Suspense fallback={<NavigationLinks pathname={null} />}>
+      <ActiveNavigation />
+    </Suspense>
   );
 }

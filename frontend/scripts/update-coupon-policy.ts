@@ -1,0 +1,9 @@
+import 'dotenv/config';
+import {PrismaPg} from '@prisma/adapter-pg';
+import {PrismaClient} from '../src/generated/prisma/client';
+const prisma=new PrismaClient({adapter:new PrismaPg({connectionString:process.env.DATABASE_URL!})});
+const heading='## Cupones de descuento (paquete 11.3)';
+const section=`${heading}
+UniMarket puede publicar cupones de temporada con vigencia, importe o porcentaje, alcance, compra mínima y límite de usos. Se admite un cupón por pedido y un uso por cuenta durante la vigencia del código, sujeto a disponibilidad. El descuento se financia con la comisión simulada de la plataforma y no modifica los precios publicados. Los costos de procesamiento se recalculan sobre el importe descontado. El subtotal después del descuento debe ser de al menos $5.000 COP. La aplicación del cupón se valida en el servidor al crear el pedido o reserva; una vista previa no garantiza disponibilidad. Los pedidos pendientes reservan un uso; los pedidos cancelados liberan ese uso. Cambios posteriores de la campaña no modifican pedidos ya creados. No existe canje por dinero ni saldo transferible. Todas las operaciones se realizan exclusivamente en Sandbox.`;
+async function main(){const doc=await prisma.contentPage.findUnique({where:{slug:'pagos-entregas'}});if(!doc?.isPublished)throw new Error('Publica la página pagos-entregas desde CMS.');if(doc.content.includes(heading)){console.log('La sección de cupones ya existe.');return;}const content=doc.content.trim()+'\n\n'+section;if(content.length>30000)throw new Error('Documento demasiado largo. Actualízalo en CMS.');const result=await prisma.contentPage.updateMany({where:{id:doc.id,updatedAt:doc.updatedAt},data:{content,version:'1.1-cupones'}});if(!result.count)throw new Error('El documento cambió. Revisa CMS y reintenta.');console.log('Política de pagos actualizada.');}
+main().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>prisma.$disconnect());

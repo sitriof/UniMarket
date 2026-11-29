@@ -1,8 +1,11 @@
-import { Heart, Plus, ShoppingCart, UserRound } from 'lucide-react';
+import { MessageLink } from '@/features/messages/MessageLink';
+import { Plus } from 'lucide-react';
 import Link from 'next/link';
+import { ShoppingLink } from '@/features/shopping/HeaderLinks';
 
 import { Container } from '@/components/ui/Container';
 import { siteConfig } from '@/config/site';
+import { AccountLink } from '@/features/auth/components/AccountLink';
 
 import { Logo } from './Logo';
 import { MobileMenu } from './MobileMenu';
@@ -19,7 +22,7 @@ export function Header() {
 
       {/* Main header */}
       <Container>
-        <div className="flex flex-wrap items-center gap-3 py-4 lg:flex-nowrap lg:gap-8">
+        <div className="flex flex-wrap items-center gap-2 py-4 sm:gap-3 lg:flex-nowrap lg:gap-6">
           <div className="flex items-center gap-2">
             <MobileMenu />
 
@@ -31,30 +34,13 @@ export function Header() {
           </div>
 
           {/* Account actions */}
-          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-3">
-            <Link
-              href="/favoritos"
-              aria-label="Mis favoritos"
-              className="hidden size-11 items-center justify-center rounded-lg hover:bg-secondary-hover sm:flex"
-            >
-              <Heart className="size-5" aria-hidden="true" />
-            </Link>
+          <div className="ml-auto flex shrink-0 items-center gap-1 sm:gap-2">
+            <ShoppingLink kind="favorites" />
 
-            <Link
-              href="/iniciar-sesion"
-              aria-label="Mi cuenta"
-              className="flex size-11 items-center justify-center rounded-lg hover:bg-secondary-hover"
-            >
-              <UserRound className="size-5" aria-hidden="true" />
-            </Link>
+            <MessageLink />
+            <AccountLink />
 
-            <Link
-              href="/carrito"
-              aria-label="Carrito de compras"
-              className="flex size-11 items-center justify-center rounded-lg text-primary hover:bg-secondary-hover"
-            >
-              <ShoppingCart className="size-6" aria-hidden="true" />
-            </Link>
+            <ShoppingLink kind="cart" />
           </div>
         </div>
       </Container>

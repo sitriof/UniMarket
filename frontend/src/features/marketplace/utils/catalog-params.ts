@@ -1,6 +1,4 @@
 import {
-  getAcademicPrograms,
-  getAcademicSubjects,
   getCategoryBySlug,
 } from '../services/marketplace.service';
 
@@ -26,7 +24,7 @@ function parsePrice(value: string): number | undefined {
 
   const price = Number(value);
 
-  return Number.isSafeInteger(price) && price >= 0 ? price : undefined;
+  return Number.isSafeInteger(price) && price >= 0 && price <= 100000000 ? price : undefined;
 }
 
 function parseProductType(value: string): ProductType | undefined {
@@ -60,14 +58,14 @@ export interface CatalogParamsResult {
   readonly errors: readonly string[];
 }
 
-export function parseCatalogParams(params: CatalogSearchParams): CatalogParamsResult {
+export async function parseCatalogParams(params: CatalogSearchParams): Promise<CatalogParamsResult> {
   const errors: string[] = [];
 
   const query = getSingleParam(params.q).slice(0, 120);
 
   const rawCategory = getSingleParam(params.categoria);
 
-  const category = rawCategory && getCategoryBySlug(rawCategory) ? rawCategory : undefined;
+  const category = rawCategory && (await getCategoryBySlug(rawCategory)) ? rawCategory : undefined;
 
   const type = parseProductType(getSingleParam(params.tipo));
 
@@ -89,12 +87,12 @@ export function parseCatalogParams(params: CatalogSearchParams): CatalogParamsRe
     errors.push('El precio mínimo no puede superar el precio máximo.');
   }
 
-  const rawProgram = getSingleParam(params.programa);
-  const rawSubject = getSingleParam(params.asignatura);
-
-  const program = getAcademicPrograms().find((item) => item === rawProgram);
-
-  const subject = getAcademicSubjects().find((item) => item === rawSubject);
+  const program = getSingleParam(params.programa).slice(0,120) || undefined;
+  const subject = getSingleParam(params.asignatura).slice(0,150) || undefined;
+  const faculty = getSingleParam(params.facultad).slice(0,120) || undefined;
+  const rawSemester = getSingleParam(params.semestre);
+  const semester = /^(?:[1-9]|1[0-2])$/.test(rawSemester) ? Number(rawSemester) : undefined;
+  if(rawSemester && semester===undefined)errors.push('El semestre no es válido.');
 
   const resourceType = parseResourceType(getSingleParam(params.recurso));
 
@@ -121,6 +119,8 @@ export function parseCatalogParams(params: CatalogSearchParams): CatalogParamsRe
       type,
       minPrice,
       maxPrice,
+      faculty,
+      semester,
       program,
       subject,
       resourceType,

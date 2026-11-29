@@ -1,10 +1,16 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { siteOrigin } from '@/config/seo';
+import { AnalyticsTracker } from '@/features/analytics/Tracker';
 import { Inter } from 'next/font/google';
 
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { siteConfig } from '@/config/site';
 
+import { FeedbackProvider } from '@/components/providers/FeedbackProvider';
+
+import { ShoppingProvider } from '@/features/shopping/ShoppingProvider';
 import './globals.css';
 
 const inter = Inter({
@@ -14,6 +20,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  ...(siteOrigin ? {metadataBase:new URL(siteOrigin)} : {}),
   title: {
     default: `${siteConfig.name} | Marketplace universitario`,
     template: `%s | ${siteConfig.name}`,
@@ -47,6 +54,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang={siteConfig.language}>
       <body className={`${inter.variable} flex min-h-screen flex-col antialiased`}>
+        <FeedbackProvider>
+          <ShoppingProvider>
         <a
           href="#main-content"
           className="sr-only z-50 rounded-lg bg-primary px-4 py-3 font-semibold text-primary-foreground focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
@@ -61,6 +70,9 @@ export default function RootLayout({ children }: RootLayoutProps) {
         </main>
 
         <Footer />
+        <Suspense fallback={null}><AnalyticsTracker/></Suspense>
+        </ShoppingProvider>
+        </FeedbackProvider>
       </body>
     </html>
   );

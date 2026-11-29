@@ -1,3 +1,4 @@
+import { ListChecks } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 
 import { PRODUCT_ATTRIBUTE_LABELS } from '../constants/attribute.constants';
@@ -36,16 +37,16 @@ function SpecificationGroup({ id, title, specifications }: SpecificationGroupPro
   }
 
   return (
-    <section aria-labelledby={id}>
-      <h3 id={id} className="mb-4 text-lg font-semibold">
+    <section aria-labelledby={id} className="min-w-0 rounded-2xl border border-border bg-background p-4 sm:p-5">
+      <h3 id={id} className="mb-4 text-base font-bold">
         {title}
       </h3>
 
-      <dl className="overflow-hidden rounded-lg border border-border">
+      <dl className="overflow-hidden rounded-xl border border-border bg-surface">
         {specifications.map((item) => (
           <div
             key={item.label}
-            className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 border-b border-border px-4 py-3 text-sm last:border-b-0 even:bg-background sm:px-6"
+            className="grid gap-1 border-b border-border px-3 py-3 text-sm last:border-b-0 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-3"
           >
             <dt className="font-medium text-muted">{item.label}</dt>
 
@@ -57,9 +58,8 @@ function SpecificationGroup({ id, title, specifications }: SpecificationGroupPro
   );
 }
 
-export function ProductSpecifications({ product }: ProductSpecificationsProps) {
-  const category = getCategoryById(product.categoryId);
-
+export async function ProductSpecifications({ product }: ProductSpecificationsProps) {
+  const category = await getCategoryById(product.categoryId);
   const generalSpecifications: Specification[] = [
     {
       label: 'Tipo de producto',
@@ -181,6 +181,8 @@ export function ProductSpecifications({ product }: ProductSpecificationsProps) {
   // Academic metadata
   const academic = product.academic;
 
+  if (academic?.faculty) academicSpecifications.push({label: 'Facultad',value:academic.faculty});
+
   if (academic?.programs?.length) {
     academicSpecifications.push({
       label: 'Programas académicos',
@@ -219,13 +221,11 @@ export function ProductSpecifications({ product }: ProductSpecificationsProps) {
   return (
     <section
       aria-labelledby="product-specifications-heading"
-      className="rounded-xl border border-border bg-surface p-5 sm:p-8"
+      className="rounded-2xl border border-border bg-surface p-5 shadow-sm sm:p-7"
     >
-      <h2 id="product-specifications-heading" className="mb-8 text-xl font-bold sm:text-2xl">
-        Características del producto
-      </h2>
+      <div className="mb-5 flex items-center gap-3"><div className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent"><ListChecks className="size-5"/></div><div><h2 id="product-specifications-heading" className="text-xl font-bold">Características del producto</h2><p className="text-xs text-muted">Detalles técnicos, académicos y de entrega.</p></div></div>
 
-      <div className="space-y-8">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
         <SpecificationGroup
           id="general-specifications"
           title="Información general"

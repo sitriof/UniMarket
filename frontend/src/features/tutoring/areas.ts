@@ -1,0 +1,1 @@
+export const knowledgeAreas = ["Ingeniería y tecnología", "Ciencias exactas y naturales", "Ciencias de la salud", "Ciencias económicas y administrativas", "Derecho y ciencias políticas", "Ciencias sociales y humanidades", "Idiomas", "Educación", "Habilidades digitales", "Otros"] as const;

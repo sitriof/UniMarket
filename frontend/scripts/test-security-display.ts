@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import { passwordChecks, nameCanSave, emailCanSave, otherSessionCount } from '../src/features/account/security-display';
+
+assert.deepEqual(passwordChecks('', '', ''), {length:false,different:false,matches:false});
+assert.equal(passwordChecks('original','x'.repeat(11),'x'.repeat(11)).length,false);
+assert.equal(passwordChecks('original','x'.repeat(12),'x'.repeat(12)).length,true);
+assert.equal(passwordChecks('original','x'.repeat(128),'x'.repeat(128)).length,true);
+assert.equal(passwordChecks('original','x'.repeat(129),'x'.repeat(129)).length,false);
+assert.equal(passwordChecks('same password','same password','same password').different,false);
+assert.equal(passwordChecks('','new password','new password').different,false);
+assert.equal(passwordChecks('original','new password','different').matches,false);
+assert.deepEqual(passwordChecks('original','new password','new password'),{length:true,different:true,matches:true});
+assert.equal(nameCanSave('  Ana  ','Ana'),false);
+assert.equal(nameCanSave('  AB  ','Ana'),false);
+assert.equal(nameCanSave('  Ana Pérez  ','Ana'),true);
+assert.equal(nameCanSave('x'.repeat(121),'Ana'),false);
+assert.equal(emailCanSave('  USER@EXAMPLE.COM  ','user@example.com'),false);
+assert.equal(emailCanSave('','user@example.com'),false);
+assert.equal(emailCanSave('new@example.com','user@example.com'),true);
+assert.equal(emailCanSave('x'.repeat(255),'user@example.com'),false);
+assert.equal(otherSessionCount(0),0);
+assert.equal(otherSessionCount(1),0);
+assert.equal(otherSessionCount(4),3);
+console.log('20 comprobaciones de interfaz de seguridad satisfactorias.');

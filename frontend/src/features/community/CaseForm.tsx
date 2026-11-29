@@ -1,0 +1,14 @@
+'use client';
+import {useRef,useState} from 'react';
+import {useRouter} from 'next/navigation';
+import {Flag,Headphones,Send,ChevronDown} from 'lucide-react';
+import {Button} from '@/components/ui/Button';
+import {useToast} from '@/components/providers/FeedbackProvider';
+import {shoppingRequest,errorMessage} from '@/features/shopping/client';
+import {reportReasons,supportReasons,type CaseKind} from './constants';
+export function CaseForm({kind,targetId}:{kind:CaseKind;targetId?:string}){
+ const support=kind==='SUPPORT';const reasons=support?supportReasons:reportReasons;
+ const [reason,setReason]=useState<string>(reasons[0]);const [description,setDescription]=useState('');const [busy,setBusy]=useState(false);const lock=useRef(false);const router=useRouter();const toast=useToast();
+ async function send(e:React.FormEvent<HTMLFormElement>){e.preventDefault();if(lock.current)return;lock.current=true;setBusy(true);try{await shoppingRequest('community/cases','POST',{kind,targetId,reason,description:description.trim()});setDescription('');toast.success(support?'Solicitud registrada.':'Reporte registrado.');router.refresh();}catch(e){toast.error(errorMessage(e));}finally{lock.current=false;setBusy(false);}}
+ return <details className="rounded-xl border border-border bg-surface p-3" open={support?true:undefined}><summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold transition hover:bg-accent focus-visible:outline-primary">{support?<Headphones className="size-5"/>:<Flag className="size-4"/>}{support?'Nueva solicitud de soporte':'Reportar '+(kind==='PRODUCT'?'publicación':kind==='TUTORING'?'tutoría':'perfil')}<ChevronDown className="ml-auto size-4"/></summary><form onSubmit={send} className="mt-3 space-y-3 border-t border-border pt-3"><label className="block space-y-1 text-sm font-medium">Motivo<select value={reason} onChange={e=>setReason(e.target.value)} className="w-full rounded-lg border border-input-border bg-surface p-3">{reasons.map(r=><option key={r}>{r}</option>)}</select></label><label className="block space-y-1 text-sm font-medium">Descripción<textarea required minLength={10} maxLength={2000} rows={4} value={description} onChange={e=>setDescription(e.target.value)} placeholder="Describe lo ocurrido sin incluir contraseñas ni datos de tarjetas." className="w-full rounded-lg border border-input-border bg-surface p-3"/></label><p className="text-right text-xs text-muted">{description.length}/2000</p><p className="rounded-lg bg-background p-3 text-xs text-muted">Solo tú y la administración pueden consultar esta solicitud. Inicia sesión para enviarla.</p><Button type="submit" disabled={busy||description.trim().length<10}><Send className="size-4"/>{busy?'Enviando…':support?'Enviar solicitud':'Enviar reporte'}</Button></form></details>;
+}

@@ -1,3 +1,4 @@
+import { publicMetadata } from '@/config/seo';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -6,7 +7,7 @@ import { Container } from '@/components/ui/Container';
 
 import { ProductDetails } from '@/features/marketplace/components/ProductDetails';
 
-import { getProductBySlug, getProducts } from '@/features/marketplace/services/marketplace.service';
+import { getProductBySlug } from '@/features/marketplace/services/marketplace.service';
 
 interface ProductPageProps {
   readonly params: Promise<{
@@ -14,16 +15,10 @@ interface ProductPageProps {
   }>;
 }
 
-export function generateStaticParams() {
-  return getProducts().map((product) => ({
-    slug: product.slug,
-  }));
-}
-
 export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
   const { slug } = await params;
 
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     return {
@@ -35,35 +30,13 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
     };
   }
 
-  return {
-    title: product.title,
-
-    description: product.description,
-
-    openGraph: {
-      title: product.title,
-      description: product.description,
-      type: 'website',
-      locale: 'es_CO',
-      siteName: 'UniMarket',
-      ...(product.images[0]
-        ? {
-            images: [
-              {
-                url: product.images[0].src,
-                alt: product.images[0].alt,
-              },
-            ],
-          }
-        : {}),
-    },
-  };
+  return publicMetadata(`/productos/${encodeURIComponent(product.slug)}`, product.title, product.description, product.images[0]?.src);
 }
 
 async function ProductPageContent({ params }: ProductPageProps) {
   const { slug } = await params;
 
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
