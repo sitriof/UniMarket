@@ -1,5 +1,7 @@
 'use client';
 
+import { hardNavigate } from '@/lib/hard-navigation.client';
+
 import { useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -330,7 +332,7 @@ export function PublishProductForm({
       // Sesión expirada
 
       if (response.status === 401) {
-        window.location.assign('/iniciar-sesion');
+        hardNavigate('/iniciar-sesion');
         navigating = true;
         return;
       }
@@ -360,7 +362,7 @@ export function PublishProductForm({
       flashSuccess(isEditing ? 'Cambios guardados correctamente.' : 'Publicación guardada correctamente.');
 
       if (isEditing) {
-        window.location.assign('/mi-cuenta/publicaciones');
+        hardNavigate('/mi-cuenta/publicaciones');
         navigating = true;
 
         return;
@@ -373,7 +375,7 @@ export function PublishProductForm({
       const createdProductId = result.data?.id;
 
       if (typeof createdProductId === 'string' && createdProductId.length > 0) {
-        window.location.assign(
+        hardNavigate(
           `/mi-cuenta/publicaciones/${encodeURIComponent(createdProductId)}/archivos`,
         );
         navigating = true;
@@ -383,7 +385,7 @@ export function PublishProductForm({
 
       // Redirección alternativa
 
-      window.location.assign('/mi-cuenta/publicaciones');
+      hardNavigate('/mi-cuenta/publicaciones');
       navigating = true;
     } catch {
       setError('No se pudo conectar con UniMarket. Inténtalo nuevamente.');

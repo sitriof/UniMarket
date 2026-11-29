@@ -1,3 +1,4 @@
+import { connection } from 'next/server';
 import 'server-only';
 import Link from 'next/link';
 import { BarChart3, Eye, Users, ShoppingBag, CreditCard, Megaphone, Globe, MousePointer2 } from 'lucide-react';
@@ -5,8 +6,12 @@ import { prisma } from '@/lib/prisma';
 import { channels,pages,channelLabels,pageLabels } from './constants';
 import { formatCurrency } from '@/lib/formatters';
 const fmt=new Intl.NumberFormat('es-CO');
+async function currentReportDay(){
+ await connection();
+ return new Date(Date.now()-5*3600000).toISOString().slice(0,10);
+}
 export async function AnalyticsDashboard({days}:{days:7|30|90}){
- const endDay=new Date(Date.now()-5*3600000).toISOString().slice(0,10);
+ const endDay=await currentReportDay();
  const end=new Date(`${endDay}T00:00:00-05:00`);const start=new Date(end.getTime()-(days-1)*86400000);const until=new Date(end.getTime()+86400000);const firstDay=new Date(start.getTime()-5*3600000).toISOString().slice(0,10);
  const [rows,users,orders,approved]=await Promise.all([
   prisma.analyticsDaily.findMany({where:{day:{gte:firstDay,lte:endDay}},select:{day:true,channel:true,page:true,views:true}}),

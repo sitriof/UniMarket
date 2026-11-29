@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { Camera, Save, Trash2, UserRound, GraduationCap, ShieldCheck, Eye, ExternalLink, CheckCircle2, Circle, ImagePlus, X, Settings, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { useConfirm, useToast } from '@/components/providers/FeedbackProvider';
@@ -64,7 +65,7 @@ export function ProfileEditor({ id, name, avatarKey, bio, publicProgram, publicF
       <section className={`${panel} space-y-5`} aria-labelledby="profile-photo-heading">
         <div className="flex items-start gap-3"><div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-accent"><Camera className="size-5"/></div><div><h2 id="profile-photo-heading" className="text-lg font-bold">Fotografía de perfil</h2><p className="mt-1 text-sm text-muted">Una imagen ayuda a que otros estudiantes te reconozcan.</p></div></div>
         <div className="flex flex-wrap items-center gap-4 rounded-2xl bg-background p-4">
-          {selected ? <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-accent shadow-sm sm:size-32"><img src={selected.url} alt="Vista previa de la fotografía seleccionada" className="size-full object-cover"/></div> : <Avatar id={id} name={name} avatarKey={avatarKey} large/>}
+          {selected ? <div className="relative size-28 shrink-0 overflow-hidden rounded-full border-4 border-white bg-accent shadow-sm sm:size-32"><Image src={selected.url} alt="Vista previa de la fotografía seleccionada" fill unoptimized sizes="(min-width: 640px) 128px, 112px" className="object-cover"/></div> : <Avatar id={id} name={name} avatarKey={avatarKey} large/>}
           <div className="min-w-0 flex-1"><p className="break-words text-lg font-bold">{name}</p><p className="mt-1 text-sm text-muted">{selected ? 'Vista previa local · aún no guardada' : avatarKey ? 'Fotografía publicada' : 'Sin fotografía personalizada'}</p>{selected&&<p className="mt-2 break-all text-xs text-muted">{selected.file.name}</p>}</div>
         </div>
         <label className="block rounded-xl border border-dashed border-input-border bg-background p-4 transition hover:border-primary-hover"><span className="flex items-center gap-2 text-sm font-semibold"><ImagePlus className="size-5"/> Selecciona una fotografía</span><input ref={input} type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>pick(e.target.files?.[0])} className="mt-3 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary file:px-3 file:py-2 file:font-semibold file:text-primary-foreground"/><span className="mt-2 block text-xs text-muted">JPG, PNG o WebP · Máximo 5 MB. Se ajustará a un formato cuadrado.</span></label>

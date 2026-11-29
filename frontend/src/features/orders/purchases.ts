@@ -7,10 +7,10 @@ import { orderSelect, itemSelect } from './service';
 const person = { id: true, name: true, status: true } as const;
 const purchaseSelect = {
   ...orderSelect,
-  items: { select: { ...itemSelect, seller: { select: person }, product: { select: {
+  items: { select: { ...itemSelect, productId: true, seller: { select: person }, product: { select: {
     moderatedAt: true, images: { select: { id: true }, orderBy: { position: 'asc' }, take: 1 },
   } } } },
-  bookings: { select: { ...orderSelect.bookings.select, service: { select: {
+  bookings: { select: { ...orderSelect.bookings.select, serviceId: true, service: { select: {
     ...orderSelect.bookings.select.service.select, tutor: { select: person },
   } } } },
 } as const;

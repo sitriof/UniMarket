@@ -1,5 +1,7 @@
 'use client';
 
+import { hardNavigate } from '@/lib/hard-navigation.client';
+
 interface UploadResponse {
   message?: string;
   data?: unknown;
@@ -44,7 +46,7 @@ export function uploadFile({ endpoint, file, onProgress }: UploadOptions): Promi
       }
 
       if (xhr.status === 401) {
-        window.location.assign('/iniciar-sesion');
+        hardNavigate('/iniciar-sesion');
 
         reject(new Error('Debes iniciar sesión.'));
 

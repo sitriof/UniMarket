@@ -1,6 +1,4 @@
 import { connection } from 'next/server';
-import { prisma } from '@/lib/prisma';
-
 import { getCurrentUser } from '@/features/auth/services/session.service';
 import { isSameOrigin } from '@/features/auth/services/request.service';
 

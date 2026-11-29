@@ -1,5 +1,7 @@
 'use client';
 
+import { hardNavigate } from '@/lib/hard-navigation.client';
+
 import { useState, useRef } from 'react';
 import type { FormEvent } from 'react';
 
@@ -7,6 +9,7 @@ import Link from 'next/link';
 
 import { Eye, EyeOff, LoaderCircle, AlertCircle } from 'lucide-react';
 
+import { trackGaPrivate } from '@/features/analytics/ga4';
 import { flashSuccess } from '@/components/providers/FeedbackProvider';
 
 import { Button } from '@/components/ui/Button';
@@ -81,8 +84,9 @@ export function AuthForm({ mode, legalVersions, initialReferral='' }: AuthFormPr
         return;
       }
 
+      trackGaPrivate(isRegister?'sign_up':'login',{method:'email'});
       flashSuccess(isRegister ? 'Cuenta creada correctamente.' : 'Sesión iniciada correctamente.');
-      window.location.assign('/');
+      hardNavigate('/');
       navigating = true;
     } catch {
       setError('No se pudo conectar con UniMarket. Inténtalo nuevamente.');

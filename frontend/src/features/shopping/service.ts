@@ -72,7 +72,7 @@ function validate(p: RecordProduct, userId: string, quantity: number) {
 }
 export async function addCart(userId: string, productId: string, quantity: number, ensure = false) {
   await expireOrders();
-  await serial(async tx => {
+  return serial(async tx => {
     const p = await tx.product.findUnique({where: {id: productId}, select});
     if (!p) throw new ShoppingError('Producto no encontrado.',404);
     const c = await tx.cart.upsert({where: {userId}, create: {userId}, update: {}});
@@ -80,6 +80,7 @@ export async function addCart(userId: string, productId: string, quantity: numbe
     const next = p.type === 'DIGITAL' ? quantity : ensure ? Math.max(existing?.quantity ?? 0, quantity) : (existing?.quantity ?? 0)+quantity;
     validate(p,userId,next);
     await tx.cartItem.upsert({where: {cartId_productId: {cartId: c.id, productId}}, create: {cartId: c.id, productId, quantity: next}, update: {quantity: next}});
+    return Math.max(0, next - (existing?.quantity ?? 0));
   });
 }
 export async function updateCart(userId: string, id: string, quantity: number) {

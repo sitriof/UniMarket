@@ -15,11 +15,11 @@ export async function startPayment(userId:string, orderId:string) {
   if(pending){
    if(pending.providerTransactionId) throw new ShoppingError('Ya existe una transacción. Consulta su estado antes de continuar.');
    if(pending.amount!==order.totalAmount || pending.currency!==order.currency) throw new ShoppingError('El intento no coincide con el pedido.',409);
-   return {url:checkoutUrl(pending,orderId)};
+   return {url:checkoutUrl(pending)};
   }
   if(!order.payments.length && (!order.expiresAt || order.expiresAt<=new Date()))throw new ShoppingError('La reserva venció.');
   const payment=await tx.payment.create({data:{orderId,provider:PROVIDER,reference:'UM-'+randomUUID(),amount:order.totalAmount,currency:'COP'}});
-  return {url:checkoutUrl(payment,orderId)};
+  return {url:checkoutUrl(payment)};
  });
 }
 export async function reconcile(id:string, owner?:{userId:string;orderId:string}) {

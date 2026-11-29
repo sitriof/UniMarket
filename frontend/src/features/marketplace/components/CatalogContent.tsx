@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { CommerceView } from '@/features/analytics/CommerceView';
 import { ArrowLeft, ArrowRight, BookOpen, Calculator, Cpu, Laptop, LayoutGrid, List, NotebookPen, PencilRuler, PackageSearch, X } from 'lucide-react';
 import { getAcademicPrograms,getAcademicSubjects,getCategories,getProducts } from '../services/marketplace.service';
 import { parseCatalogParams,type CatalogSearchParams } from '../utils/catalog-params';
@@ -22,6 +23,7 @@ export async function CatalogContent({searchParams}:{searchParams:Promise<Catalo
  const selected=categories.find(c=>c.slug===filters.category);
  const key=JSON.stringify({filters,errors});
  return <div className="space-y-5">
+  {!errors.length && <CommerceView kind="catalog" items={pageProducts.filter(p=>details.has(p.id)).map(p=>({item_id:p.id,price:p.price,item_category:p.type}))} searchKey={filters.query} resultCount={products.length}/>}
   <CatalogSearch key={key} filters={filters} view={view}/>
   <section aria-label="Explorar por categoría" className="rounded-2xl border border-border bg-surface p-4 shadow-sm"><div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 className="font-bold">Explora por categoría</h2><Link href="/categorias" className="text-sm font-semibold text-muted hover:text-foreground">Ver categorías <ArrowRight className="ml-1 inline size-4"/></Link></div><div className="flex flex-wrap gap-2">{[{slug:'',name:'Todas',icon:'layout-grid' as const},...categories].map(c=>{const Icon=icons[c.icon];const active=(filters.category??'')===c.slug;return <Link key={c.slug} scroll={false} href={catalogUrl({...filters,category:c.slug||undefined},view)} aria-current={active?'true':undefined} className={'inline-flex min-h-11 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-semibold transition '+(active?'border-primary-hover bg-primary text-primary-foreground':'border-border bg-background hover:border-primary-hover hover:bg-accent')}><Icon className="size-4 shrink-0"/>{c.name}</Link>;})}</div></section>
   <div className="grid items-start gap-5 lg:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[280px_minmax(0,1fr)]">

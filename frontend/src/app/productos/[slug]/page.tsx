@@ -1,4 +1,5 @@
 import { publicMetadata } from '@/config/seo';
+import { CommerceView } from '@/features/analytics/CommerceView';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
@@ -42,7 +43,10 @@ async function ProductPageContent({ params }: ProductPageProps) {
     notFound();
   }
 
-  return <ProductDetails product={product} />;
+  return <>
+    <CommerceView kind="product" items={[{item_id:product.id,price:product.price,item_category:product.type,quantity:1}]} />
+    <ProductDetails product={product} />
+  </>;
 }
 
 function ProductDetailsLoading() {

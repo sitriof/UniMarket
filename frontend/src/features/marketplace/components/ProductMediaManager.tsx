@@ -1,5 +1,7 @@
 'use client';
 
+import { hardNavigate } from '@/lib/hard-navigation.client';
+
 import { useRef, useState } from 'react';
 
 import Image from 'next/image';
@@ -235,7 +237,7 @@ export function ProductMediaManager({ product }: ProductMediaManagerProps) {
       const result = await response.json();
 
       if (response.status === 401) {
-        window.location.assign('/iniciar-sesion');
+        hardNavigate('/iniciar-sesion');
         return;
       }
 

@@ -12,7 +12,7 @@ export function config() {
  if (process.env.WOMPI_ENVIRONMENT !== 'sandbox' || !publicKey.startsWith('pub_test_') || !privateKey.startsWith('prv_test_') || !integrity.startsWith('test_integrity_') || !events.startsWith('test_events_')) throw new ShoppingError('Configura las credenciales Sandbox de Wompi.',503);
  return {publicKey,privateKey,integrity,events,origin};
 }
-export function checkoutUrl(payment: {reference:string;amount:number}, _orderId:string) {
+export function checkoutUrl(payment: {reference:string;amount:number}) {
  const c=config(); const amount=String(payment.amount*100);
  const url=new URL('https://checkout.wompi.co/p/');
  // Sandbox local: omitimos redirect-url hasta disponer de una URL HTTPS pública.

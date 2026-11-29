@@ -12,6 +12,7 @@ import { purchase, type Purchase } from '@/features/orders/purchases';
 import { orderLabels, deliveryLabels, orderDate } from '@/features/orders/labels';
 import { PurchaseImage } from '@/features/orders/PurchaseImage';
 import { bookingLabels, paymentLabels, statusStyles } from '@/features/orders/purchase-display';
+import { PurchaseAnalytics } from '@/features/analytics/PurchaseAnalytics';
 import { PaymentPanel } from '@/features/payments/PaymentPanel';
 import { CancelButton } from '@/features/orders/CancelButton';
 import { DeliveryActions } from '@/features/delivery/DeliveryActions';
@@ -43,6 +44,7 @@ async function Content({params}:Props){
   const tutors=[...new Set(o.bookings.map(b=>b.service.tutorId))].filter(id=>o.bookings.filter(b=>b.service.tutorId===id).every(b=>b.status==='COMPLETED'));
   return <div className="space-y-6">
     <header className="relative overflow-hidden rounded-3xl bg-secondary p-6 text-white sm:p-9"><div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-28 size-80 rounded-full border-[30px] border-primary/20"/><div className="relative flex flex-wrap items-start justify-between gap-5"><div className="min-w-0 flex-1"><p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary"><Receipt className="size-4"/> Historial de compras</p><h1 className="mt-3 text-3xl font-bold sm:text-4xl">Detalle del pedido</h1><p className="mt-2 text-sm text-gray-300"><CalendarDays className="mr-1 inline size-4"/>{orderDate(o.createdAt)}</p><p className="mt-2 break-all text-xs text-gray-300">Referencia: {o.reference}</p></div><div className="space-y-2"><span className={`inline-block rounded-full px-3 py-1.5 text-sm font-semibold ${statusStyles[o.status]}`}>{orderLabels[o.status]}</span><p className="text-xs text-gray-300">Total del pedido</p><p className="break-words text-2xl font-bold text-primary sm:text-3xl">{formatCurrency(o.totalAmount)}</p></div></div></header>
+    {paid&&o.payments[0]?.status==='APPROVED'&&<PurchaseAnalytics purchase={{orderId:o.id,value:o.totalAmount,discount:o.discountAmount,items:[...o.items.map(i=>({item_id:i.productId,price:i.unitPrice,quantity:i.quantity,item_category:i.productType==='PHYSICAL'?'physical' as const:'digital' as const})),...o.bookings.map(b=>({item_id:b.serviceId,price:b.amount,quantity:1,item_category:'tutoring' as const}))]}}/>}
     <Progress o={o}/>
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="min-w-0 space-y-5">

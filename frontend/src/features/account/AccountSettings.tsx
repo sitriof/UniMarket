@@ -1,5 +1,7 @@
 'use client';
 
+import { hardNavigate } from '@/lib/hard-navigation.client';
+
 import { useId, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import Link from 'next/link';
@@ -86,7 +88,7 @@ export function AccountSettings({ info }: { info: AccountInfo }) {
       const result = await shoppingRequest<{ reauth: boolean; closed: number }>('users/me/account', 'PATCH', { action, ...data });
       if (result.reauth) {
         flashSuccess('Datos actualizados. Inicia sesión nuevamente.');
-        window.location.assign('/iniciar-sesion');
+        hardNavigate('/iniciar-sesion');
         return;
       }
       if (action === 'name') setName(name.trim());

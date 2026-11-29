@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { markGaPaymentStarted } from '@/features/analytics/ga4';
 import { Button } from '@/components/ui/Button';
 import { shoppingRequest, errorMessage } from '@/features/shopping/client';
 
@@ -75,6 +76,7 @@ export function PaymentPanel({id,paymentStatus,transactionId}:{id:string;payment
    const r=await shoppingRequest<{url:string}>(endpoint,'POST');
    const url=new URL(r.url);
    if(url.origin!=='https://checkout.wompi.co'||url.pathname!=='/p/')throw new Error('Dirección de checkout no válida.');
+   markGaPaymentStarted(id);
    setFallback(url.href);
    if(tab&&!tab.closed){try{tab.location.replace(url.href);setFallback('');}catch{tab.close();}}
    setMessage('Completa el pago en Wompi y vuelve a esta pestaña.');

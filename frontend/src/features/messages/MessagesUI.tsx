@@ -1,5 +1,7 @@
 'use client';
 
+import { hardNavigate } from '@/lib/hard-navigation.client';
+
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -86,7 +88,7 @@ function mergeMessages(older: Msg[], newer: Msg[]) {
 }
 async function readThread(path: string, signal?: AbortSignal): Promise<Thread> {
   const r = await fetch(`/api/v1/${path}`, { cache: 'no-store', credentials: 'same-origin', signal });
-  if (r.status === 401) { window.location.assign('/iniciar-sesion'); throw new Error('Debes iniciar sesión.'); }
+  if (r.status === 401) { hardNavigate('/iniciar-sesion'); throw new Error('Debes iniciar sesión.'); }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) { const e = new Error(data.message || 'No se pudo consultar la conversación.'); Object.assign(e, { status: r.status }); throw e; }
   return data.data as Thread;

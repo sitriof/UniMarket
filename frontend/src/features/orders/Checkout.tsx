@@ -2,7 +2,7 @@
 import {discountedQuote,type CouponQuote} from '@/features/growth/coupon-constants';
 import {CouponField} from '@/features/growth/CouponField';
 import {commercial} from '@/config/commercial';
-import {useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import Link from 'next/link';
 import {useRouter} from 'next/navigation';
 import {ArrowRight,Clock,FileText,Package,RefreshCw,ShieldCheck} from 'lucide-react';
@@ -12,12 +12,20 @@ import {formatCurrency} from '@/lib/formatters';
 import {shoppingRequest,shoppingChanged,errorMessage} from '@/features/shopping/client';
 import {CartGroups,CartProduct,PurchaseHeader,PurchaseSummary} from '@/features/shopping/CartLayout';
 import {cartIssue} from '@/features/shopping/cart-display';
+import {trackGaPrivate} from '@/features/analytics/ga4';
 import type {CartData} from '@/features/shopping/types';
 
 export function Checkout({data:initial}: {data: CartData}) {
  const router=useRouter();const toast=useToast();const [data,setData]=useState(initial);const [action,setAction]=useState<'submit'|'refresh'|null>(null);const lock=useRef(false);const reference=useRef<string|null>(null);
  const [coupon,setCoupon]=useState<CouponQuote|null>(null);const [couponBusy,setCouponBusy]=useState(false);const couponLock=useRef(false);const [couponVersion,setCouponVersion]=useState(0);
  const applied=coupon?.originalSubtotal===data.total?coupon:null;const q=applied??discountedQuote(data.total);const issue=cartIssue(data);const busy=action!==null;
+ const trackedCheckout=useRef(false);
+ useEffect(()=>{
+  if(trackedCheckout.current||!data.canCheckout||issue)return;
+  function send(){if(!trackedCheckout.current&&trackGaPrivate('begin_checkout',{currency:'COP',value:data.total,items:data.items.filter(r=>r.valid).map(r=>({item_id:r.product.id,price:r.product.price,quantity:r.quantity,item_category:r.product.type==='PHYSICAL'?'physical':'digital'}))}))trackedCheckout.current=true;}
+  const timer=window.setTimeout(send,0);window.addEventListener('um:ga-consent-changed',send);
+  return()=>{window.clearTimeout(timer);window.removeEventListener('um:ga-consent-changed',send);};
+ },[data,issue]);
  function couponPending(value:boolean){couponLock.current=value;setCouponBusy(value);}
  async function submit(){
    if(lock.current||couponLock.current||issue||!data.canCheckout)return;

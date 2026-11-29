@@ -1,5 +1,7 @@
 'use client';
 
+import { hardNavigate } from '@/lib/hard-navigation.client';
+
 import { useState, useRef } from 'react';
 
 import { LogOut, LoaderCircle } from 'lucide-react';
@@ -31,7 +33,7 @@ export function LogoutButton() {
       }
 
       flashSuccess('Sesión cerrada correctamente.');
-      window.location.assign('/iniciar-sesion');
+      hardNavigate('/iniciar-sesion');
     } catch {
       setError('No se pudo cerrar la sesión.');
       lock.current = false;
