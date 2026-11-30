@@ -1,6 +1,0 @@
-# UniMarket — P09.1 Configuración y seguridad
-Base: exportación Perfiles-Reputacion + paquete 09. No hay cambios Prisma ni dependencias.
-Instalar sobre frontend con servidor detenido; npm run typecheck y npm run dev.
-Ruta /mi-cuenta/configuracion para usuarios y ADMIN. GET/PATCH /api/v1/users/me/account.
-Nombre público 3–120 caracteres. Cambio de contraseña con actual y confirmación; mínimo 12 caracteres. Correo modificable solo NODE_ENV=development y correo anterior sin verificar, con contraseña actual; nueva dirección no verificada. Cambiar credenciales revoca las sesiones de la cuenta; cerrar otras sesiones conserva la actual. Límite de intentos de contraseña por usuario en memoria (no distribuido). No se exponen hashes ni tokens. Sin modificación de rol, saldo, publicaciones ni compras.
-Pruebas: nombre; correo nuevo válido y duplicado; clave actual errónea, confirmación distinta; nueva clave; login anterior rechazado; cerrar otras sesiones; acceso invitado denegado; ADMIN conserva rol. No publicar cuentas de prueba con claves débiles. Pendiente: SMTP/verificación de correo, recuperación, teléfono, eliminación, metadatos de dispositivos, rate limiting persistente y pruebas de concurrencia de login/revocación antes de producción.
