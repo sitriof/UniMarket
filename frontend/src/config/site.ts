@@ -33,6 +33,31 @@ export const siteConfig = {
     countryCode: 'CO',
   },
 
+  externalLinks: {
+    consumerProtection: {
+      label: 'Superintendencia de Industria y Comercio (SIC)',
+      href: 'https://www.sic.gov.co/',
+    },
+    social: [
+      {
+        label: 'Facebook',
+        href: 'https://www.facebook.com/profile.php?id=61597147164161',
+      },
+      {
+        label: 'Instagram',
+        href: 'https://www.instagram.com/unimarketctg/',
+      },
+      {
+        label: 'TikTok',
+        href: 'https://www.tiktok.com/@unimarketctg?lang=es',
+      },
+      {
+        label: 'Threads',
+        href: 'https://www.threads.com/@unimarketctg',
+      },
+    ],
+  },
+
   navigation: [
     {
       label: 'Inicio',
